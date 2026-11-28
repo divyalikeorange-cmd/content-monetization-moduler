@@ -29,6 +29,10 @@ device = st.selectbox("Device", ["Mobile", "Desktop", "Tablet"])
 country = st.selectbox("Country", ["USA", "India", "UK", "Canada", "Australia"])
 date = st.date_input("Upload Date")
 
+
+
+
+
 if st.button("Predict Revenue"):
     input_data = pd.DataFrame({
         "video_id": [video_id],
@@ -43,7 +47,14 @@ if st.button("Predict Revenue"):
         "device": [device],
         "country": [country],
     })
+st.write(input_data)
 
-    input_encoded = preprocessing.transform(input_data)
-    predicted_revenue = model.predict(input_encoded)[0]
-    st.success(f"Predicted Ad Revenue: ${predicted_revenue:,.2f}")
+processed_data = preprocessing.transform(input_data)
+
+predicted_revenue = model.predict(processed_data)[0]
+
+st.success(f"Predicted Ad Revenue: ${predicted_revenue:.2f}")
+
+
+
+
