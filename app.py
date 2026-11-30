@@ -48,6 +48,8 @@ if st.button("Predict Revenue"):
         "country": [country],
     })
 st.write(input_data)
+st.write(input_data.columns.tolist())
+st.write(input_data)
 
 processed_data = preprocessing.transform(input_data)
 
