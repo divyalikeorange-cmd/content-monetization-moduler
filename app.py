@@ -51,6 +51,7 @@ st.write(input_data)
 st.write(input_data.columns.tolist())
 st.write(input_data)
 
+st.write(preprocessing.feature_names_in_)
 processed_data = preprocessing.transform(input_data)
 
 predicted_revenue = model.predict(processed_data)[0]
