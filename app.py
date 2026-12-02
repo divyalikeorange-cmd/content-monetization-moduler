@@ -77,7 +77,10 @@ try:
 
         predicted_revenue = model.predict(input_encoded)[0]
 
-        st.success( f"Predicted Ad Revenue: ${predicted_revenue:,.2f}")
+        predicted_revenue = max(0, predicted_revenue)
+
+        #st.success( f"Predicted Ad Revenue: ${predicted_revenue:,.2f}")
+        st.success(f"Predicted Ad Revenue: ₹{prediction:.2f}")
 
 except Exception as e:
         st.error(f"Error: {e}")
