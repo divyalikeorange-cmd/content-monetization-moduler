@@ -76,7 +76,7 @@ try:
         input_encoded = preprocessing.transform(input_data)
 
         predicted_revenue = model.predict(input_encoded)[0]
-
+        st.write("Raw Prediction:", prediction[0])
         predicted_revenue = max(0, predicted_revenue)
 
         #st.success( f"Predicted Ad Revenue: ${predicted_revenue:,.2f}")
